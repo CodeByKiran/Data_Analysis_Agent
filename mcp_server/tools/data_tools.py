@@ -36,7 +36,7 @@ def validate_columns(*columns):
 # -----------------------------
 # Load Dataset
 # -----------------------------
-def load_csv(file_path: str):
+def load_dataset_csv(file_path: str):
     """
     Tool: load_csv
 
@@ -88,9 +88,9 @@ def load_csv(file_path: str):
 # -----------------------------
 # Dataset Summary
 # -----------------------------
-def dataset_summary():
+def get_dataset_overview():
     """
-    Tool: dataset_summary
+    Tool: get_dataset_overview
 
     Description:
     Provides a high-level overview of the dataset.
@@ -127,9 +127,9 @@ def dataset_summary():
 # -----------------------------
 # Dataset Schema
 # -----------------------------
-def dataset_schema():
+def get_dataset_schema():
     """
-    Tool: dataset_schema
+    Tool: get_dataset_schema
 
     Description:
     Returns the data type of every column in the dataset.
@@ -154,7 +154,7 @@ def dataset_schema():
 # -----------------------------
 # Group By Analysis
 # -----------------------------
-def group_by(column: str, metric: str, agg: str = "mean"):
+def aggregate_by_column(column: str, metric: str, agg: str = "mean"):
     """
     Tool: group_by
 
@@ -212,7 +212,7 @@ def group_by(column: str, metric: str, agg: str = "mean"):
 # -----------------------------
 # Run Flexible Pandas Queries
 # -----------------------------
-def run_pandas(query: str):
+def execute_pandas_query(query: str):
     """
     Tool: run_pandas
 
@@ -253,7 +253,7 @@ def run_pandas(query: str):
 # -----------------------------
 # Filter Rows
 # -----------------------------
-def filter_rows(column: str, operator: str, value):
+def filter_dataset_rows(column: str, operator: str, value):
     """
     Tool: filter_rows
 
@@ -302,7 +302,7 @@ def filter_rows(column: str, operator: str, value):
 # -----------------------------
 # Visualization Tool
 # -----------------------------
-def plot_chart(column: str, metric: str):
+def generate_bar_chart(column: str, metric: str):
     """
     Tool: plot_chart
 
