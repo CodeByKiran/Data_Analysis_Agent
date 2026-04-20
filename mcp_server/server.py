@@ -1,45 +1,23 @@
 from mcp.server.fastmcp import FastMCP
-import pandas as pd
+
+import mcp_server.tools.data_tools as data_tools
 
 mcp = FastMCP("DataAnalysisServer")
 
-df = None
+
+@mcp.tool()
+def load_csv(file_path: str):
+    return data_tools.load_csv(file_path)
 
 
 @mcp.tool()
-def load_csv(file_path: str) -> str:
-    """Load a CSV dataset"""
-    global df
-    df = pd.read_csv(file_path)
-    return f"Dataset loaded with {df.shape[0]} rows and {df.shape[1]} columns."
+def dataset_summary():
+    return data_tools.dataset_summary()
 
 
 @mcp.tool()
-def dataset_summary() -> dict:
-    """Return dataset summary"""
-    global df
-
-    if df is None:
-        return {"error": "Dataset not loaded"}
-
-    return {
-        "rows": df.shape[0],
-        "columns": list(df.columns),
-        "preview": df.head().to_dict()
-    }
-
-
-@mcp.tool()
-def group_by(column: str, metric: str) -> dict:
-    """Group dataset by a column and sum a metric"""
-    global df
-
-    if df is None:
-        return {"error": "Dataset not loaded"}
-
-    result = df.groupby(column)[metric].sum()
-
-    return result.to_dict()
+def group_by(column: str, metric: str):
+    return data_tools.group_by(column, metric)
 
 
 if __name__ == "__main__":

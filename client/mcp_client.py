@@ -1,18 +1,20 @@
-import httpx
+import asyncio
+from mcp.client.streamable_http import streamable_http_client
+from mcp.client.session import ClientSession
 
-MCP_URL = "http://localhost:8000/mcp"
 
+class MCPClient:
 
-def call_tool(tool_name, arguments):
+    def __init__(self):
+        self.url = "http://localhost:8000/mcp"
 
-    payload = {
-        "method": "tools/call",
-        "params": {
-            "name": tool_name,
-            "arguments": arguments
-        }
-    }
+    async def call_tool(self, name, arguments):
 
-    response = httpx.post(MCP_URL, json=payload)
+        async with streamable_http_client(self.url) as (read, write, _):
+            async with ClientSession(read, write) as session:
 
-    return response.json()
+                await session.initialize()
+
+                result = await session.call_tool(name, arguments)
+
+                return result
